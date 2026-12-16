@@ -1,0 +1,19 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "npm run vercel-build",
+  "outputDirectory": "public",
+  "rewrites": [
+    { "source": "/status", "destination": "/api/status" },
+    { "source": "/ask", "destination": "/api/ask" },
+    { "source": "/worksheet", "destination": "/api/worksheet" }
+  ],
+  "functions": {
+    "api/**/*.js": {
+      "excludeFiles": "{public,tests,frontend}/**"
+    },
+    "api/**/*.py": {
+      "excludeFiles": "{public,tests,frontend,node_modules}/**"
+    }
+  }
+}

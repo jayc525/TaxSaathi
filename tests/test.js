@@ -69,4 +69,34 @@ test('preview uses selected voice and remembers speed by language',()=>{
  get('#language').onchange()
  assert.equal(get('#rate').value,'0.85')
 })
+test('Vercel api handlers share status and ask behavior',async t=>{
+ const http=require('node:http')
+ const statusHandler=require('../api/status')
+ const askHandler=require('../api/ask')
+ const {handleAskRequest}=require('../backend/chat')
+ const prev=process.env.GROQ_API_KEY
+ t.after(()=>{if(prev===undefined)delete process.env.GROQ_API_KEY;else process.env.GROQ_API_KEY=prev})
+ process.env.GROQ_API_KEY='secret'
+ const sServer=http.createServer(statusHandler).listen(0,'127.0.0.1')
+ await require('node:events').once(sServer,'listening')
+ t.after(()=>sServer.close())
+ const sRes=await fetch('http://127.0.0.1:'+sServer.address().port+'/status')
+ assert.equal(sRes.status,200)
+ assert.deepEqual(await sRes.json(),{ready:true})
+ delete process.env.GROQ_API_KEY
+ const aServer=http.createServer(askHandler).listen(0,'127.0.0.1')
+ await require('node:events').once(aServer,'listening')
+ t.after(()=>aServer.close())
+ const aBase='http://127.0.0.1:'+aServer.address().port
+ assert.equal((await fetch(aBase+'/ask')).status,404)
+ assert.equal((await fetch(aBase+'/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'})).status,503)
+ const fakeReq=Object.assign(require('node:stream').Readable.from([]),{
+  method:'POST',
+  headers:{'content-type':'application/json; charset=utf-8'},
+  body:{messages:[{role:'user',content:'ITR'}],language:'English',summary:false}
+ })
+ const res=await handleAskRequest(fakeReq,'secret',async()=>Response.json({choices:[{message:{content:'Which financial year?'}}]}))
+ assert.equal(res.status,200)
+ assert.equal(res.data.answer,'Which financial year?')
+})
 
