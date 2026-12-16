@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TaxSaathi · Indian tax help</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><path fill="#b73c1a" d="M1 1h34v34l-6-4-6 4-5-4-6 4-5-4-6 4Z"/><path stroke="white" stroke-width="2" fill="none" d="M9 8h18M9 13h18M13 8c11 0 11 11 0 11h-2l10 8"/></svg>TaxSaathi</div>
+<nav><button id="reset">＋ New chat</button><button id="open"><svg viewBox="0 0 24 24"><path d="M9 5h12M9 12h12M9 19h12M2 5l2 2 3-4M2 12l2 2 3-4M2 19l2 2 3-4"/></svg>Checklist</button></nav>
+</header>
+<main>
+<section id="intro">
+<div><h1>What’s your<br><em>tax question?</em></h1>
+<p>Talk it through in English, Hindi or Hinglish.<br>Leave with a checklist you can save.</p></div>
+<svg class="sketch" viewBox="0 0 230 180" aria-hidden="true">
+<g stroke="#282c26" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#fffef9">
+<g transform="rotate(11 115 90)"><path fill="#eac7ad" d="M57 25h108v137H57z"/><path d="M62 21h108v137H62z"/></g>
+<g transform="rotate(-9 105 90)"><path d="M48 17h91l19 19v118H48Z"/><path fill="#e5decd" d="M139 17v19h19Z"/>
+<circle cx="78" cy="49" r="18" fill="#ffcfab"/><path fill="none" d="M71 41h15m-15 5h15m-12-5c10 0 10 10 0 10h-2l9 8M103 45h25m-25 8h37M65 79h75m-75 12h48m13 0h14m-75 12h36m25 0h14m-75 12h44m17 0h14M65 126h75"/>
+<path stroke="#bc431f" stroke-width="3" d="M105 137h35"/></g>
+<g transform="rotate(31 172 103)"><path fill="#dd5629" d="M165 42h14v99h-14z"/><path d="M165 141l7 20 7-20Z M165 55h14v6h-14z"/><path fill="#292924" d="M170 155h4l-2 6Z"/></g>
+<path fill="none" d="M24 57l-13-5m17-5-10-11m19 7-3-13"/></g></svg>
+</section>
+<div id="chat" aria-live="polite"></div>
+<div id="ledger"></div>
+<form>
+<textarea required maxlength="1500" aria-label="Question" placeholder="Type a question or use the microphone…" rows="3"></textarea>
+<div class="tools">
+<select id="language" aria-label="Language"><option>English</option><option>Hindi</option><option>Hinglish</option></select>
+<button type="button" id="voice">Voice on</button>
+<button type="button" id="mic"><svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5m-4 0h8"/></svg><span>Speak</span></button>
+<button class="primary" aria-label="Send question"><svg viewBox="0 0 24 24"><path d="M12 21V3M4 11l8-8 8 8"/></svg></button>
+</div></form>
+<details id="audio">
+<summary>Voice settings</summary>
+<div>
+<label>Speaking voice<select id="speaker"></select></label>
+<label>Speed <output id="rateLabel">1×</output><input id="rate" type="range" min="0.7" max="1.4" step="0.05" value="1"></label>
+<button id="preview">Preview voice</button>
+<button id="silence">Stop</button>
+</div>
+</details>
+<div id="status" role="status"></div>
+<aside>Groq receives your chat. Leave out PAN, Aadhaar, OTPs and bank details. Speech may be processed online.</aside>
+<section id="examples">
+<h2>Try a question</h2>
+<button>I switched jobs. What do I need from both employers?</button>
+<button>How do I report freelance income alongside my salary?</button>
+<button>What’s the difference between TDS and income tax?</button>
+</section>
+</main>
+<footer><span>Verify AI guidance before filing.</span><a href="https://www.incometax.gov.in/iec/foportal/" target="_blank" rel="noopener">Income Tax ↗</a><a href="https://www.gst.gov.in/" target="_blank" rel="noopener">GST ↗</a></footer>
+<dialog aria-labelledby="title"><button id="close" aria-label="Close checklist">×</button><h2 id="title">Your tax checklist</h2>
+<div id="notes">Ask a question first. Then build a list of documents and next steps from your conversation.</div>
+<button id="build" disabled>Build checklist</button> <button id="print" hidden>Save PDF</button>
+<p>Check dates and amounts with official sources before filing.</p></dialog>
+<script src="format.js"></script><script src="app.js"></script>
+<script src="react.js"></script><script src="react-dom.js"></script><script src="ledger.js"></script>
+</body></html>

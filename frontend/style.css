@@ -1,0 +1,82 @@
+*{box-sizing:border-box}
+:root{--ink:#262821;--rust:#ac3919;--rule:#dad9ce;--muted:#686960}
+body{margin:auto;width:min(1160px,92%);min-height:100dvh;display:flex;flex-direction:column;background:#f9f8f2;color:var(--ink);font:16px/1.5 "Segoe UI",sans-serif}
+header,nav,.brand,button,footer,.tools,#intro{display:flex;align-items:center}
+header,#intro{justify-content:space-between}
+header{padding:21px 0;border-bottom:1px solid var(--rule)}
+.brand{font: bold 26px Georgia;letter-spacing:-1.3px;gap:10px}
+.brand svg{width:32px}
+button,select,textarea{color:inherit;background:none;border:none;font:inherit}
+button,select{font-size:14px;font-weight:600;cursor:pointer;padding:10px;gap:7px;border-radius:7px}
+button:hover:enabled,select:hover{background:#ebe9df}
+button:disabled{opacity:.5;cursor:default}
+button svg{width:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav{gap:14px}
+#open,#build,#print{border:1px solid #c7c7bb;padding-inline:15px}
+main{width:min(100%,750px);margin:auto;padding:clamp(28px,5vh,64px) 0}
+h1{font:normal clamp(48px,6vw,76px)/.98 Georgia;letter-spacing:-.055em;margin:0}
+em{color:var(--rust)}
+p{color:var(--muted);margin:20px 0 0}
+.sketch{width:31%;margin-right:3%}
+form{margin-top:28px;padding:17px;background:#fff;border:1px solid #cfcfc3;border-radius:16px;box-shadow:0 4px 0 #eae8de}
+form:focus-within{border-color:var(--rust)}
+textarea{width:100%;resize:vertical;font-size:18px;min-height:70px;outline:none}
+.tools{gap:6px}
+#mic{margin-left:auto}
+.primary,#build,.listening #mic{background:var(--rust);color:white}
+.primary{border-radius:50%;padding:12px}
+.primary:hover:enabled,#build:hover:enabled{background:#862d15}
+#status{color:var(--rust);margin-top:12px}
+aside,footer{color:var(--muted);font-size:13px}
+#examples{margin-top:32px}
+#examples h2{font-size:14px;margin:0 0 9px}
+#examples button{border-top:1px solid var(--rule);border-radius:0;width:100%;padding:12px 0;justify-content:space-between;text-align:left;font-size:16px;font-weight:400}
+#examples button:after{content:'↗';color:var(--rust)}
+#examples button:hover{color:var(--rust);background:none}
+footer{gap:20px;border-top:1px solid var(--rule);padding:18px 0;flex-wrap:wrap}
+footer span{margin-right:auto}
+a{color:inherit}
+.active #intro,.active #examples,[hidden]{display:none}
+#chat{max-height:50dvh;overflow:auto;scrollbar-width:thin}
+#chat div,#notes{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.7}
+.user{margin:18px 0 22px auto;background:#edeae0;padding:13px 18px;border-radius:15px 15px 2px 15px;width:fit-content;max-width:85%}
+.assistant:before{content:'TaxSaathi';display:block;color:var(--rust);font:bold 18px Georgia;margin-bottom:9px}
+dialog{width:min(540px,94%);padding:30px;border:0;border-radius:15px;color:inherit;background:#fffef9}
+dialog::backdrop{background:#1c201d66}
+dialog h2{font:32px Georgia;margin:0}
+#close{float:right;font-size:24px;padding:0 8px}
+#notes{margin:24px 0}
+dialog button{display:inline-flex}
+dialog p{font-size:13px}
+@media(max-width:610px){
+.brand{font-size:21px;gap:5px}.brand svg{width:25px}nav,.tools{gap:1px}
+button,select,#open{font-size:12px;padding:8px 5px}
+#open svg,.sketch{display:none}
+form{padding:10px}textarea{font-size:16px}
+.primary{padding:9px}footer{gap:10px}footer span{width:100%}
+#examples button{font-size:15px}p{font-size:15px}
+}
+@media print{
+body{display:block;width:100%;background:white}
+header,main,footer,dialog button{display:none}
+dialog[open]{position:static;max-height:none;width:100%;overflow:visible;padding:0}
+dialog::backdrop{background:white}
+}
+#ledger{font-size:14px;margin-top:20px;color:var(--muted)}
+#ledger summary{cursor:pointer;color:var(--rust);font-weight:600}
+#ledger fieldset{border:0;padding:0;min-width:0}
+#ledger button{display:inline-flex}
+#ledger .sum,.result button{color:var(--rust)}
+.payment{display:grid;grid-template-columns:1.4fr 1fr 1fr auto;gap:6px;align-items:end;margin:10px 0}
+.payment label{min-width:0}
+.payment select,.payment input{display:block;width:100%;border:1px solid var(--rule);background:white;border-radius:6px;padding:9px 4px;font:inherit}
+.result{color:var(--ink);padding:10px;background:#edeae0}
+#ledger [role=alert]{color:var(--rust)}
+#audio{margin-top:14px;font-size:14px}
+#audio summary{cursor:pointer;color:var(--rust);font-weight:600}
+#audio div{display:flex;flex-wrap:wrap;align-items:end;gap:12px;padding:14px 0}
+#audio label{display:grid;grid-template-columns:auto 1fr;gap:6px;min-width:0;color:var(--muted)}
+#audio select,#audio input{grid-column:1/-1;max-width:100%;min-width:0;accent-color:var(--rust)}
+#audio select{width:285px;background:white;border:1px solid var(--rule)}
+#audio input{height:34px}
+#preview{color:white;background:var(--rust)}
